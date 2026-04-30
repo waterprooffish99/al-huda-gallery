@@ -85,3 +85,31 @@ firebase-adminsdk*.json
 *.old
 *_backup
 *_old
+
+# Secrets and Environment Variables
+.env
+.env.local
+.env.*.local
+*.env
+# Ensure specific Cloudinary configs don't leak if created by CLI
+cloudinary.yml
+
+# Dependency Folders
+node_modules/
+jspm_packages/
+.venv/
+env/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+
+# Build Outputs
+.next/
+out/
+build/
+dist/
+
+# OS Metadata
+.DS_Store
+Thumbs.db
