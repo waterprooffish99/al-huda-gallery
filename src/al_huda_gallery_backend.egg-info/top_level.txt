@@ -1,0 +1,17 @@
+agents
+app
+assets
+backend
+components
+contexts
+db
+frontend
+hooks
+lib
+providers
+public
+shared
+skills
+styles
+types
+utils

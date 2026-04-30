@@ -208,3 +208,10 @@ Wait for consent; never auto-create ADRs. Group related decisions (stacks, authe
 
 ## Code Standards
 See `.specify/memory/constitution.md` for code quality, testing, performance, security, and architecture principles.
+
+## Active Technologies
+- TypeScript 5.x with Next.js 14 (App Router) + React 18, Next.js 14, Tailwind CSS 3.x, next/image (001-collections-page)
+- Static data (TypeScript array/JSON file, no database) (001-collections-page)
+
+## Recent Changes
+- 001-collections-page: Added TypeScript 5.x with Next.js 14 (App Router) + React 18, Next.js 14, Tailwind CSS 3.x, next/image

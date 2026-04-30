@@ -1,0 +1,12 @@
+README.md
+pyproject.toml
+src/al_huda_gallery_backend.egg-info/PKG-INFO
+src/al_huda_gallery_backend.egg-info/SOURCES.txt
+src/al_huda_gallery_backend.egg-info/dependency_links.txt
+src/al_huda_gallery_backend.egg-info/requires.txt
+src/al_huda_gallery_backend.egg-info/top_level.txt
+src/backend/skills/__init__.py
+src/backend/skills/test_skills.py
+src/backend/skills/catalog/skill.py
+src/backend/skills/constitution_check/skill.py
+src/backend/skills/language_detection/skill.py

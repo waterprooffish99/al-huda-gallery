@@ -1,0 +1,49 @@
+# Multi-stage build for Python backend
+FROM ghcr.io/astral-sh/uv:python3.11-bookworm-slim AS base
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    gcc \
+    g++ \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create non-root user for security
+RUN groupadd -g 1001 appgroup && \
+    useradd -u 1001 -g appgroup appuser
+
+# Set working directory
+WORKDIR /app
+
+# Add the virtual environment's bin directory to PATH
+ENV PATH="/app/.venv/bin:$PATH"
+
+# Set UV cache directory environment variable to avoid permission issues
+ENV UV_CACHE_DIR=/tmp/.uv-cache
+RUN mkdir -p /tmp/.uv-cache && chmod 777 /tmp/.uv-cache
+
+# Copy project files needed for the build
+COPY pyproject.toml uv.lock README.md ./
+COPY src/ ./src/
+
+# Install dependencies
+RUN uv sync --locked --no-dev
+
+# Copy additional files
+COPY .env.example ./.env
+
+# Change ownership to non-root user
+RUN chown -R appuser:appgroup /app
+
+# Switch to non-root user
+USER appuser
+
+# Expose port
+EXPOSE 8000
+
+# Health check - note: curl might not be available, so we'll rely on docker-compose healthcheck
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')" || exit 1
+
+# Start the application using the full path to uvicorn in the virtual environment
+CMD ["/app/.venv/bin/uvicorn", "src.backend.main:app", "--host", "0.0.0.0", "--port", "8000"]
